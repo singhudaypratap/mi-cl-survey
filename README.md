@@ -2,7 +2,7 @@
 
 Code and data for the survey
 
-> U. P. Singh, B. Kumari, E. A. Siddiqui and R. Jain, "Mechanistic Interpretability and Continual Learning: A Survey of Forgetting Seen from the Inside," submitted for publication, 2026.
+> U. P. Singh, B. Kumari and E. A. Siddiqui, "Mechanistic Interpretability and Continual Learning: A Survey of Forgetting Seen from the Inside," submitted for publication, 2026.
 
 The search protocol is registered at OSF: [10.17605/OSF.IO/K26WN](https://doi.org/10.17605/OSF.IO/K26WN).
 
