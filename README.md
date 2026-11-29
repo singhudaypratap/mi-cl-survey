@@ -42,4 +42,4 @@ Code: MIT License. Data tables and results: CC BY 4.0. See `LICENSE`.
 
 ## Contact
 
-Corresponding author: Rekha Jain, Manipal University Jaipur (rekha.jain@jaipur.manipal.edu).
+Corresponding author: Uday Pratap Singh, Poornima Institute of Engineering and Technology, Jaipur (uday.pratap@poornima.org).
