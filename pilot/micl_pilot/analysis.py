@@ -93,8 +93,9 @@ class SAE(torch.nn.Module):
     """ReLU sparse autoencoder. Inputs are multiplied by a fixed scalar `scale` so that
     E||x * scale||^2 = d on the t0 training features; decoder columns have unit norm."""
 
-    def __init__(self, d, m, scale, b_dec_init, seed):
+    def __init__(self, d, m, scale, b_dec_init, seed, topk=None):
         super().__init__()
+        self.topk = topk  # None: ReLU + L1 SAE; int: TopK SAE (Gao et al. 2024)
         g = torch.Generator().manual_seed(seed)
         w_dec = torch.randn(d, m, generator=g)
         w_dec = w_dec / w_dec.norm(dim=0, keepdim=True)
@@ -104,8 +105,15 @@ class SAE(torch.nn.Module):
         self.b_dec = torch.nn.Parameter(b_dec_init.clone().float())
         self.register_buffer("scale", torch.tensor(float(scale)))
 
+    def preact(self, x):
+        return (x * self.scale - self.b_dec) @ self.W_enc.T + self.b_enc
+
     def encode(self, x):
-        return torch.relu((x * self.scale - self.b_dec) @ self.W_enc.T + self.b_enc)
+        pre = self.preact(x)
+        if getattr(self, "topk", None) is None:
+            return torch.relu(pre)
+        vals, idx = torch.topk(pre, self.topk, dim=-1)
+        return torch.zeros_like(pre).scatter(-1, idx, torch.relu(vals))
 
     def decode_scaled(self, z):
         return z @ self.W_dec.T + self.b_dec
@@ -120,12 +128,19 @@ def make_sae(X_train, cfg, seed):
     m = cfg["sae_expansion"] * d
     scale = np.sqrt(d / np.mean(np.sum(X_train ** 2, axis=1)))
     b_dec = torch.from_numpy(X_train.mean(0) * scale)
-    return SAE(d, m, scale, b_dec, seed)
+    topk = cfg["sae_k"] if cfg.get("sae_type", "relu_l1") == "topk" else None
+    return SAE(d, m, scale, b_dec, seed, topk=topk)
 
 
 def train_sae(X_train, cfg, seed, device):
-    """Train on t0 features. Loss = mean_n ||xs - x̂s||^2 / d + l1 * mean_n sum_j z_j ||W_dec_j||."""
+    """Train on t0 features.
+    relu_l1: loss = mean_n ||xs - x̂s||^2 / d + l1 * mean_n sum_j z_j ||W_dec_j||.
+    topk:    loss = mean_n ||xs - x̂s||^2 / d + aux_coef * AuxK loss, where AuxK reconstructs the
+             residual from the top `sae_aux_k` pre-activations of latents that have not fired in the
+             last `sae_dead_samples` training samples (Gao et al. 2024). This keeps latents alive."""
     sae = make_sae(X_train, cfg, seed).to(device)
+    use_topk = sae.topk is not None
+    since_fired = torch.zeros(sae.W_dec.shape[1], device=device)
     opt = torch.optim.Adam(sae.parameters(), lr=cfg["sae_lr"])
     X = torch.from_numpy(X_train).float().to(device)
     d = X.shape[1]
@@ -138,16 +153,32 @@ def train_sae(X_train, cfg, seed, device):
             z = sae.encode(xb)
             xs_hat = sae.decode_scaled(z)
             mse = ((xb * sae.scale - xs_hat) ** 2).sum(1).mean() / d
-            l1 = (z * sae.W_dec.norm(dim=0)).sum(1).mean()
-            loss = mse + cfg["sae_l1"] * l1
+            if use_topk:
+                fired = (z > 0).any(0)
+                since_fired += xb.shape[0]
+                since_fired[fired] = 0
+                dead = since_fired > cfg["sae_dead_samples"]
+                l1 = (z > 0).float().sum(1).mean()  # logged as L0 for TopK
+                loss = mse
+                if dead.any():
+                    pre = sae.preact(xb).masked_fill(~dead, float("-inf"))
+                    ka = min(cfg["sae_aux_k"], int(dead.sum()))
+                    vals, idx = torch.topk(pre, ka, dim=-1)
+                    z_aux = torch.zeros_like(pre).scatter(-1, idx, torch.relu(vals))
+                    resid = (xb * sae.scale - xs_hat).detach()
+                    aux = ((resid - z_aux @ sae.W_dec.T) ** 2).sum(1).mean() / d
+                    loss = loss + cfg["sae_aux_coef"] * aux
+            else:
+                l1 = (z * sae.W_dec.norm(dim=0)).sum(1).mean()
+                loss = mse + cfg["sae_l1"] * l1
             opt.zero_grad(set_to_none=True)
             loss.backward()
             opt.step()
             sae.normalize_decoder()
             tot_mse += mse.item(); tot_l1 += l1.item(); nb += 1
         if epoch == cfg["sae_epochs"] - 1 or epoch % 10 == 0:
-            log.info("SAE seed %d epoch %d/%d mse/d %.4f l1 %.3f", seed, epoch + 1,
-                     cfg["sae_epochs"], tot_mse / nb, tot_l1 / nb)
+            log.info("SAE seed %d epoch %d/%d mse/d %.4f %s %.3f", seed, epoch + 1,
+                     cfg["sae_epochs"], tot_mse / nb, "l0" if use_topk else "l1", tot_l1 / nb)
     return sae.cpu().eval()
 
 
@@ -273,6 +304,12 @@ def persistence(A0, At, units, tau, nonneg):
     c[ok] = np.mean((a0[:, ok] - a0[:, ok].mean(0)) * (at[:, ok] - at[:, ok].mean(0)), axis=0) / (s0[ok] * st[ok])
     out["persist_corr"] = float(np.mean(c[ok])) if ok.any() else float("nan")
     out["n_corr_undefined"] = int(np.sum(~ok))
+    # Variant that scores units silent at t (but active at t0) as 0 instead of dropping them.
+    # Units constant on the t0 test inputs remain undefined and are excluded.
+    live0 = s0 > 0
+    cz = np.where(ok, c, 0.0)
+    out["persist_corr_zero"] = float(np.mean(cz[live0])) if live0.any() else float("nan")
+    out["n_silent_t"] = int(np.sum(live0 & (st == 0)))
     return out
 
 

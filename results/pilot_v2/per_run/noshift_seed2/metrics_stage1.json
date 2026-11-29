@@ -1,0 +1,300 @@
+{
+  "stage": 1,
+  "trained_tasks": [
+    1
+  ],
+  "output": {
+    "task1": {
+      "cil": 0.978,
+      "til": 0.978
+    }
+  },
+  "probe": {
+    "task1_pen": {
+      "refit": 0.9865,
+      "frozen": 0.9865
+    },
+    "task1_mid": {
+      "refit": 0.984,
+      "frozen": 0.984
+    },
+    "task1_pen_randinit": {
+      "refit": 0.8625
+    }
+  },
+  "cka": {
+    "pen": 1.0,
+    "mid": 1.0
+  },
+  "capacity": {
+    "dead_unit_frac": 0.0,
+    "effective_rank": 133.14839228200802
+  },
+  "feature": {
+    "sae_s0": {
+      "k": 16,
+      "attr_t0_mean": 0.5777520409964065,
+      "n_inactive_t0_test": 0,
+      "persist_frac_active": 1.0,
+      "mean_act_ratio": 1.0,
+      "persist_corr": 1.0,
+      "n_corr_undefined": 0,
+      "persist_corr_zero": 1.0,
+      "n_silent_t": 0,
+      "ev_t": 0.9951445626912416,
+      "l0_t": 32.0,
+      "acc_probe_x": 0.9865,
+      "acc_probe_recon": 0.9825,
+      "acc_abl_mean_recon": 0.543,
+      "acc_abl_mean_errpres": 0.57,
+      "load_mean_recon": 0.4395,
+      "load_mean_errpres": 0.4165000000000001,
+      "acc_abl_resample_recon": 0.488,
+      "acc_abl_resample_errpres": 0.4875,
+      "load_resample_recon": 0.49450000000000005,
+      "load_resample_errpres": 0.49900000000000005
+    },
+    "random_s0": {
+      "k": 16,
+      "attr_t0_mean": 0.12090053345960697,
+      "n_inactive_t0_test": 0,
+      "persist_frac_active": 1.0,
+      "mean_act_ratio": 1.0,
+      "persist_corr": 1.0,
+      "n_corr_undefined": 0,
+      "persist_corr_zero": 1.0,
+      "n_silent_t": 0,
+      "ev_t": 0.2776832955078682,
+      "l0_t": 32.0,
+      "acc_probe_x": 0.9865,
+      "acc_probe_recon": 0.908,
+      "acc_abl_mean_recon": 0.881,
+      "acc_abl_mean_errpres": 0.981,
+      "load_mean_recon": 0.027000000000000024,
+      "load_mean_errpres": 0.00550000000000006,
+      "acc_abl_resample_recon": 0.8395,
+      "acc_abl_resample_errpres": 0.973,
+      "load_resample_recon": 0.0685,
+      "load_resample_errpres": 0.013500000000000068
+    },
+    "sae_s1": {
+      "k": 16,
+      "attr_t0_mean": 0.6005535570945493,
+      "n_inactive_t0_test": 0,
+      "persist_frac_active": 1.0,
+      "mean_act_ratio": 1.0,
+      "persist_corr": 1.0,
+      "n_corr_undefined": 0,
+      "persist_corr_zero": 1.0,
+      "n_silent_t": 0,
+      "ev_t": 0.9952582734004567,
+      "l0_t": 32.0,
+      "acc_probe_x": 0.9865,
+      "acc_probe_recon": 0.983,
+      "acc_abl_mean_recon": 0.704,
+      "acc_abl_mean_errpres": 0.6885,
+      "load_mean_recon": 0.279,
+      "load_mean_errpres": 0.29800000000000004,
+      "acc_abl_resample_recon": 0.5095,
+      "acc_abl_resample_errpres": 0.5095,
+      "load_resample_recon": 0.47350000000000003,
+      "load_resample_errpres": 0.4770000000000001
+    },
+    "random_s1": {
+      "k": 16,
+      "attr_t0_mean": 0.12662606364711468,
+      "n_inactive_t0_test": 0,
+      "persist_frac_active": 1.0,
+      "mean_act_ratio": 1.0,
+      "persist_corr": 1.0,
+      "n_corr_undefined": 0,
+      "persist_corr_zero": 1.0,
+      "n_silent_t": 0,
+      "ev_t": 0.26233021987064975,
+      "l0_t": 32.0,
+      "acc_probe_x": 0.9865,
+      "acc_probe_recon": 0.7705,
+      "acc_abl_mean_recon": 0.75,
+      "acc_abl_mean_errpres": 0.9865,
+      "load_mean_recon": 0.020499999999999963,
+      "load_mean_errpres": 0.0,
+      "acc_abl_resample_recon": 0.744,
+      "acc_abl_resample_errpres": 0.984,
+      "load_resample_recon": 0.026499999999999968,
+      "load_resample_errpres": 0.0025000000000000577
+    },
+    "sae_s2": {
+      "k": 16,
+      "attr_t0_mean": 0.5707863147716549,
+      "n_inactive_t0_test": 0,
+      "persist_frac_active": 1.0,
+      "mean_act_ratio": 1.0,
+      "persist_corr": 1.0,
+      "n_corr_undefined": 0,
+      "persist_corr_zero": 1.0,
+      "n_silent_t": 0,
+      "ev_t": 0.9951942538392179,
+      "l0_t": 31.9995,
+      "acc_probe_x": 0.9865,
+      "acc_probe_recon": 0.9845,
+      "acc_abl_mean_recon": 0.581,
+      "acc_abl_mean_errpres": 0.5985,
+      "load_mean_recon": 0.4035000000000001,
+      "load_mean_errpres": 0.388,
+      "acc_abl_resample_recon": 0.489,
+      "acc_abl_resample_errpres": 0.492,
+      "load_resample_recon": 0.49550000000000005,
+      "load_resample_errpres": 0.49450000000000005
+    },
+    "random_s2": {
+      "k": 16,
+      "attr_t0_mean": 0.12783368580789944,
+      "n_inactive_t0_test": 0,
+      "persist_frac_active": 1.0,
+      "mean_act_ratio": 1.0,
+      "persist_corr": 1.0,
+      "n_corr_undefined": 0,
+      "persist_corr_zero": 1.0,
+      "n_silent_t": 0,
+      "ev_t": 0.2454318538220438,
+      "l0_t": 32.0,
+      "acc_probe_x": 0.9865,
+      "acc_probe_recon": 0.9005,
+      "acc_abl_mean_recon": 0.878,
+      "acc_abl_mean_errpres": 0.978,
+      "load_mean_recon": 0.022499999999999964,
+      "load_mean_errpres": 0.008500000000000063,
+      "acc_abl_resample_recon": 0.783,
+      "acc_abl_resample_errpres": 0.9425,
+      "load_resample_recon": 0.11749999999999994,
+      "load_resample_errpres": 0.04400000000000004
+    },
+    "neuron": {
+      "k": 16,
+      "attr_t0_mean": 0.20874114455416998,
+      "n_inactive_t0_test": 0,
+      "persist_frac_active": 1.0,
+      "mean_act_ratio": 1.0,
+      "persist_corr": 1.0,
+      "n_corr_undefined": 0,
+      "persist_corr_zero": 1.0,
+      "n_silent_t": 0,
+      "ev_t": 1.0,
+      "l0_t": 500.1245,
+      "acc_probe_x": 0.9865,
+      "acc_probe_recon": 0.9865,
+      "acc_abl_mean_recon": 0.987,
+      "acc_abl_mean_errpres": 0.987,
+      "load_mean_recon": -0.0004999999999999449,
+      "load_mean_errpres": -0.0004999999999999449,
+      "acc_abl_resample_recon": 0.976,
+      "acc_abl_resample_errpres": 0.976,
+      "load_resample_recon": 0.010500000000000065,
+      "load_resample_errpres": 0.010500000000000065
+    },
+    "pca": {
+      "k": 16,
+      "attr_t0_mean": 0.7639064531376658,
+      "persist_frac_active": NaN,
+      "mean_act_ratio": NaN,
+      "persist_corr": 1.0,
+      "n_corr_undefined": 0,
+      "persist_corr_zero": 1.0,
+      "n_silent_t": 0,
+      "ev_t": 1.0,
+      "l0_t": NaN,
+      "acc_probe_x": 0.9865,
+      "acc_probe_recon": 0.9865,
+      "acc_abl_mean_recon": 0.5195,
+      "acc_abl_mean_errpres": 0.5195,
+      "load_mean_recon": 0.4670000000000001,
+      "load_mean_errpres": 0.4670000000000001,
+      "acc_abl_resample_recon": 0.508,
+      "acc_abl_resample_errpres": 0.508,
+      "load_resample_recon": 0.47850000000000004,
+      "load_resample_errpres": 0.47850000000000004
+    }
+  },
+  "patching": {
+    "t_til": 0.978,
+    "t_cil": 0.978,
+    "t0_til": 0.978,
+    "t0_cil": 0.978,
+    "head_til": 0.978,
+    "head_cil": 0.978,
+    "stem_til": 0.978,
+    "stem_cil": 0.978,
+    "layer1_til": 0.978,
+    "layer1_cil": 0.978,
+    "layer2_til": 0.978,
+    "layer2_cil": 0.978,
+    "layer3_til": 0.978,
+    "layer3_cil": 0.978,
+    "layer4_til": 0.978,
+    "layer4_cil": 0.978,
+    "gap_til": 0.0,
+    "recovery_head_til": NaN,
+    "recovery_stem_til": NaN,
+    "recovery_layer1_til": NaN,
+    "recovery_layer2_til": NaN,
+    "recovery_layer3_til": NaN,
+    "recovery_layer4_til": NaN,
+    "gap_cil": 0.0,
+    "recovery_head_cil": NaN,
+    "recovery_stem_cil": NaN,
+    "recovery_layer1_cil": NaN,
+    "recovery_layer2_cil": NaN,
+    "recovery_layer3_cil": NaN,
+    "recovery_layer4_cil": NaN
+  },
+  "feature_t0_train_stats": {
+    "sae_s0": {
+      "explained_variance": 0.994834794063533,
+      "l0": 31.99986,
+      "dead_frac": 0.965576171875,
+      "n_units": 4096
+    },
+    "random_s0": {
+      "explained_variance": 0.2815566768104335,
+      "l0": 32.0,
+      "dead_frac": 0.680908203125,
+      "n_units": 4096
+    },
+    "sae_s1": {
+      "explained_variance": 0.9949427270164912,
+      "l0": 31.99984,
+      "dead_frac": 0.963623046875,
+      "n_units": 4096
+    },
+    "random_s1": {
+      "explained_variance": 0.2699557397432215,
+      "l0": 32.0,
+      "dead_frac": 0.6953125,
+      "n_units": 4096
+    },
+    "sae_s2": {
+      "explained_variance": 0.9948711674734377,
+      "l0": 31.99946,
+      "dead_frac": 0.96435546875,
+      "n_units": 4096
+    },
+    "random_s2": {
+      "explained_variance": 0.24889975667667852,
+      "l0": 32.0,
+      "dead_frac": 0.676025390625,
+      "n_units": 4096
+    },
+    "neuron": {
+      "explained_variance": 1.0,
+      "l0": 499.5476,
+      "dead_frac": 0.0,
+      "n_units": 512
+    },
+    "pca": {
+      "explained_variance": 1.0,
+      "l0": NaN,
+      "dead_frac": NaN,
+      "n_units": 512
+    }
+  }
+}

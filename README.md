@@ -2,7 +2,7 @@
 
 Code and data for the survey
 
-> U. P. Singh, B. Kumari, E. A. Siddiqui and R. Jain, "Mechanistic Interpretability and Continual Learning: A Survey of Forgetting Seen from the Inside," submitted to *IEEE Access*, 2026.
+> U. P. Singh, B. Kumari, E. A. Siddiqui and R. Jain, "Mechanistic Interpretability and Continual Learning: A Survey of Forgetting Seen from the Inside," submitted for publication, 2026.
 
 The search protocol is registered at OSF: [10.17605/OSF.IO/K26WN](https://doi.org/10.17605/OSF.IO/K26WN).
 
@@ -15,7 +15,8 @@ The search protocol is registered at OSF: [10.17605/OSF.IO/K26WN](https://doi.or
 | `data/scopus_ids/` | One file per query (Q1 to Q6): Scopus EID, DOI, year, document type, source title and citation count for every retrieved record |
 | `data/screening/` | Screening, adjudication, kappa, Q6 and citation-flow tables, keyed by Scopus EID and DOI |
 | `pilot/` | Code for the pilot run of the benchmark protocol (ResNet-18, Split CIFAR-10) |
-| `results/pilot/` | Per-run results for all 12 pilot runs (4 conditions x 3 seeds), the aggregated table and the figures |
+| `results/pilot_v2/` | **Results reported in the paper.** All 12 pilot runs (4 conditions x 3 seeds) re-analysed with TopK SAEs (all passed the acceptance check), an untrained-backbone probe baseline, and persistence with silent units scored as 0. Includes the aggregated table and the figures. |
+| `results/pilot/` | v1 analysis (ReLU+L1 SAEs, which failed the acceptance check). Kept for transparency. |
 
 ## Note on Scopus data
 

@@ -167,13 +167,32 @@ def analyse_stage(stage, model, run_dir, cfg, train, test, device):
         if k_eff < cfg.get("min_k", 8):
             raise RuntimeError(f"too few eligible units for a meaningful selection: {avail}")
         selections = {b.name: A.select_units(b, Xtr0, ytr0, W_fc, t0_cls, k_eff, mfr) for b in bases}
-        atomic_save({"bases": bases, "basis_stats": basis_stats, "selections": selections,
+        # SAE acceptance check (set before the run): L0 in [10, 60] and explained variance >= 0.8.
+        acc_chk = {n: {"l0": st["l0"], "ev": st["explained_variance"], "dead_frac": st["dead_frac"],
+                       "pass": bool(10 <= st["l0"] <= 60 and st["explained_variance"] >= 0.8)}
+                   for n, st in basis_stats.items() if n.startswith("sae_")}
+        atomic_json(acc_chk, run_dir / "sae_acceptance.json")
+        log.info("SAE acceptance: %s", acc_chk)
+        if not all(v["pass"] for v in acc_chk.values()):
+            log.warning("SAE ACCEPTANCE FAILED for at least one seed: SAE-basis results must not be reported as findings")
+        # Probe baseline on a randomly initialized, untrained backbone (same architecture):
+        # how decodable is task 1 from random features?
+        with torch.random.fork_rng(devices=[device] if device.type == "cuda" else []):
+            torch.manual_seed(seed + 99_991)
+            rand_model = CifarResNet18(10).to(device).eval()
+        fr_tr = A.extract(rand_model, task_split(train, t0_cls), cfg, device, None)
+        fr_te = A.extract(rand_model, task_split(test, t0_cls), cfg, device, None)
+        rand_probe_acc = A.probe_accuracy(A.fit_probe(fr_tr["pen"], fr_tr["y"], cfg), fr_te["pen"], fr_te["y"])
+        log.info("random-init backbone probe (task 1, pen): %.4f", rand_probe_acc)
+        del rand_model
+        atomic_save({"rand_probe_acc": rand_probe_acc, "bases": bases, "basis_stats": basis_stats, "selections": selections,
                      "test_pen": feats_test[0]["pen"], "test_mid": feats_test[0]["mid"],
                      "test_y": feats_test[0]["y"]}, t0_path)
     t0 = torch.load(t0_path, weights_only=False)
     assert np.array_equal(t0["test_y"], feats_test[0]["y"])
     if stage == 0:
         res["feature_t0_train_stats"] = t0["basis_stats"]
+    res["probe"]["task1_pen_randinit"] = {"refit": t0["rand_probe_acc"]}
 
     # Linear CKA between t0 and t features of task 1 test inputs.
     for layer in ("pen", "mid"):

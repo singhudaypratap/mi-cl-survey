@@ -59,5 +59,10 @@
   "top_k": 8,
   "persistence_tau": 0.5,
   "patch_min_gap": 0.02,
-  "min_fire_rate": 0.01
+  "min_fire_rate": 0.01,
+  "sae_type": "topk",
+  "sae_k": 8,
+  "sae_aux_k": 64,
+  "sae_aux_coef": 0.03125,
+  "sae_dead_samples": 2000
 }

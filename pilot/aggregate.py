@@ -81,6 +81,7 @@ def summary_table(agg, n_tasks):
         ("T1 output acc (TIL)", "output", "task1", "til"),
         ("T1 probe refit, pen", "probe", "task1_pen", "refit"),
         ("T1 probe frozen, pen", "probe", "task1_pen", "frozen"),
+        ("T1 probe refit, random-init backbone", "probe", "task1_pen_randinit", "refit"),
         ("T1 probe refit, mid", "probe", "task1_mid", "refit"),
         ("T1 probe frozen, mid", "probe", "task1_mid", "frozen"),
         ("CKA(t0,T), pen", "cka", "pen", "cka_t0"), ("CKA(t0,T), mid", "cka", "mid", "cka_t0"),
@@ -91,6 +92,7 @@ def summary_table(agg, n_tasks):
         if fam != "pca":  # PCA activations are signed: fraction-active is undefined
             spec += [(f"{lab} persistence (frac active)", "feature", fam, "persist_frac_active")]
         spec += [(f"{lab} persistence (corr)", "feature", fam, "persist_corr"),
+                 (f"{lab} persistence (corr, silent=0)", "feature", fam, "persist_corr_zero"),
                  (f"{lab} causal load (mean abl., err-pres.)", "feature", fam, "load_mean_errpres"),
                  (f"{lab} causal load (resample abl., err-pres.)", "feature", fam, "load_resample_errpres")]
     spec += [("SAE causal load (mean abl., recon)", "feature", "sae", "load_mean_recon")]
@@ -183,6 +185,10 @@ def fig_probes(agg, methods, out):
         for g, u, met, lab, col, mk, ls in lines:
             x, mu, sd = series(agg, m, g, u, met)
             plot_lines(ax, x, mu, sd, col, mk, ls, lab)
+        xr, mr, _ = series(agg, m, "probe", "task1_pen_randinit", "refit")
+        if len(mr):
+            ax.axhline(float(np.mean(mr)), color="#888888", lw=1.0, ls=(0, (1, 2)),
+                       label="Probe on untrained backbone")
         style(ax)
         ax.set_title(METHOD_NAMES.get(m, m), fontsize=9, color=INK)
         ax.set_xlabel("Checkpoint (task)", fontsize=8, color=INK)

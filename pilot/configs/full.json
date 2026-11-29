@@ -1,5 +1,5 @@
 {
-  "_comment": "Full pilot run. Every value here is recorded in <out>/config_resolved.json. Values marked UNTUNED in README must be checked before results are reported.",
+  "_comment": "Pilot v2 (claim-audit rerun): TopK SAE with AuxK dead-latent loss, random-init probe baseline, silent units scored as 0. Acceptance: SAE L0 in [10,60] and EV >= 0.8 (checked in sae_acceptance.json).",
   "n_tasks": 5,
   "classes_per_task": 2,
   "class_order": [
@@ -60,5 +60,10 @@
   "top_k": 16,
   "persistence_tau": 0.5,
   "patch_min_gap": 0.02,
-  "min_fire_rate": 0.01
+  "min_fire_rate": 0.01,
+  "sae_type": "topk",
+  "sae_k": 32,
+  "sae_aux_k": 256,
+  "sae_aux_coef": 0.03125,
+  "sae_dead_samples": 20000
 }

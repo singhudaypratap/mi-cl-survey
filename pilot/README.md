@@ -1,3 +1,12 @@
+# Pilot v2 (claim-audit rerun, Nov 2026)
+
+What changed from v1:
+- The SAE is now TopK (k = 32) with an AuxK loss that revives dead latents (Gao et al. 2024). v1's ReLU+L1 SAE failed the acceptance check (L0 5.9-7.5, 94-99% dead latents).
+- Acceptance check, written to `<run>/sae_acceptance.json`: L0 in [10, 60] and explained variance >= 0.8. If it fails, the log prints `SAE ACCEPTANCE FAILED`.
+- New baseline: a linear probe on a randomly initialized, untrained ResNet-18. The table row is "T1 probe refit, random-init backbone".
+- Persistence is now also reported with silent units scored as 0 (`persist_corr_zero`), next to the v1 measure, which drops them.
+- Write to a new output folder (`runs_v2`). The script refuses to mix v1 and v2 configs in the same folder.
+
 # MI x CL pilot: vision arm of the benchmark protocol (reduced form)
 
 Reduced pilot of the vision testbed in Section "The evaluation gap" (`sec:protocol`) of the survey.

@@ -1,0 +1,139 @@
+2026-11-29 08:56:06 INFO run runs_v2/naive_seed2 | config /home/poornima/pilot_v2/configs/full.json | device cuda:0 | fake_data=False
+2026-11-29 08:56:08 INFO data: 50000 train / 10000 test images, tasks [[0, 1], [2, 3], [4, 5], [6, 7], [8, 9]]
+2026-11-29 08:56:14 INFO stage 1 (train task 1) epoch 1/20 loss 0.5992
+2026-11-29 08:56:18 INFO stage 1 (train task 1) epoch 2/20 loss 0.4199
+2026-11-29 08:56:23 INFO stage 1 (train task 1) epoch 3/20 loss 0.2652
+2026-11-29 08:56:28 INFO stage 1 (train task 1) epoch 4/20 loss 0.2262
+2026-11-29 08:56:32 INFO stage 1 (train task 1) epoch 5/20 loss 0.2058
+2026-11-29 08:56:37 INFO stage 1 (train task 1) epoch 6/20 loss 0.2056
+2026-11-29 08:56:42 INFO stage 1 (train task 1) epoch 7/20 loss 0.1642
+2026-11-29 08:56:46 INFO stage 1 (train task 1) epoch 8/20 loss 0.1510
+2026-11-29 08:56:51 INFO stage 1 (train task 1) epoch 9/20 loss 0.1073
+2026-11-29 08:56:55 INFO stage 1 (train task 1) epoch 10/20 loss 0.1029
+2026-11-29 08:57:00 INFO stage 1 (train task 1) epoch 11/20 loss 0.0794
+2026-11-29 08:57:04 INFO stage 1 (train task 1) epoch 12/20 loss 0.0794
+2026-11-29 08:57:09 INFO stage 1 (train task 1) epoch 13/20 loss 0.0672
+2026-11-29 08:57:14 INFO stage 1 (train task 1) epoch 14/20 loss 0.0628
+2026-11-29 08:57:18 INFO stage 1 (train task 1) epoch 15/20 loss 0.0603
+2026-11-29 08:57:23 INFO stage 1 (train task 1) epoch 16/20 loss 0.0632
+2026-11-29 08:57:27 INFO stage 1 (train task 1) epoch 17/20 loss 0.0598
+2026-11-29 08:57:32 INFO stage 1 (train task 1) epoch 18/20 loss 0.0443
+2026-11-29 08:57:37 INFO stage 1 (train task 1) epoch 19/20 loss 0.0440
+2026-11-29 08:57:41 INFO stage 1 (train task 1) epoch 20/20 loss 0.0452
+2026-11-29 08:57:41 INFO stage 1 trained in 93.1 s
+2026-11-29 08:58:02 INFO SAE seed 0 epoch 1/40 mse/d 0.0270 l0 32.000
+2026-11-29 08:58:46 INFO SAE seed 0 epoch 11/40 mse/d 0.0033 l0 32.000
+2026-11-29 08:59:29 INFO SAE seed 0 epoch 21/40 mse/d 0.0029 l0 31.999
+2026-11-29 09:00:02 INFO SAE seed 0 epoch 31/40 mse/d 0.0028 l0 31.999
+2026-11-29 09:00:27 INFO SAE seed 0 epoch 40/40 mse/d 0.0026 l0 32.000
+2026-11-29 09:00:31 INFO SAE seed 1 epoch 1/40 mse/d 0.0256 l0 32.000
+2026-11-29 09:01:10 INFO SAE seed 1 epoch 11/40 mse/d 0.0032 l0 32.000
+2026-11-29 09:01:54 INFO SAE seed 1 epoch 21/40 mse/d 0.0029 l0 31.999
+2026-11-29 09:02:40 INFO SAE seed 1 epoch 31/40 mse/d 0.0027 l0 32.000
+2026-11-29 09:03:17 INFO SAE seed 1 epoch 40/40 mse/d 0.0026 l0 32.000
+2026-11-29 09:03:22 INFO SAE seed 2 epoch 1/40 mse/d 0.0260 l0 32.000
+2026-11-29 09:04:17 INFO SAE seed 2 epoch 11/40 mse/d 0.0032 l0 32.000
+2026-11-29 09:05:07 INFO SAE seed 2 epoch 21/40 mse/d 0.0029 l0 31.999
+2026-11-29 09:05:53 INFO SAE seed 2 epoch 31/40 mse/d 0.0028 l0 31.999
+2026-11-29 09:06:41 INFO SAE seed 2 epoch 40/40 mse/d 0.0026 l0 32.000
+2026-11-29 09:06:48 INFO basis sae_s0 at t0 (train): {'explained_variance': 0.994834794063533, 'l0': 31.99986, 'dead_frac': 0.965576171875, 'n_units': 4096}
+2026-11-29 09:06:51 INFO basis random_s0 at t0 (train): {'explained_variance': 0.2815566768104335, 'l0': 32.0, 'dead_frac': 0.680908203125, 'n_units': 4096}
+2026-11-29 09:06:55 INFO basis sae_s1 at t0 (train): {'explained_variance': 0.9949427270164912, 'l0': 31.99984, 'dead_frac': 0.963623046875, 'n_units': 4096}
+2026-11-29 09:06:58 INFO basis random_s1 at t0 (train): {'explained_variance': 0.2699557397432215, 'l0': 32.0, 'dead_frac': 0.6953125, 'n_units': 4096}
+2026-11-29 09:07:02 INFO basis sae_s2 at t0 (train): {'explained_variance': 0.9948711674734377, 'l0': 31.99946, 'dead_frac': 0.96435546875, 'n_units': 4096}
+2026-11-29 09:07:05 INFO basis random_s2 at t0 (train): {'explained_variance': 0.24889975667667852, 'l0': 32.0, 'dead_frac': 0.676025390625, 'n_units': 4096}
+2026-11-29 09:07:06 INFO basis neuron at t0 (train): {'explained_variance': 1.0, 'l0': 499.5476, 'dead_frac': 0.0, 'n_units': 512}
+2026-11-29 09:07:07 INFO basis pca at t0 (train): {'explained_variance': 1.0, 'l0': nan, 'dead_frac': nan, 'n_units': 512}
+2026-11-29 09:07:12 INFO eligible units with positive task-1 attribution: {'sae_s0': 94, 'random_s0': 263, 'sae_s1': 97, 'random_s1': 266, 'sae_s2': 99, 'random_s2': 276, 'neuron': 337, 'pca': 260} -> k = 16
+2026-11-29 09:07:17 INFO SAE acceptance: {'sae_s0': {'l0': 31.99986, 'ev': 0.994834794063533, 'dead_frac': 0.965576171875, 'pass': True}, 'sae_s1': {'l0': 31.99984, 'ev': 0.9949427270164912, 'dead_frac': 0.963623046875, 'pass': True}, 'sae_s2': {'l0': 31.99946, 'ev': 0.9948711674734377, 'dead_frac': 0.96435546875, 'pass': True}}
+2026-11-29 09:07:24 INFO random-init backbone probe (task 1, pen): 0.8625
+2026-11-29 09:07:39 INFO stage 1 analysed in 597.7 s | output {'task1': {'cil': 0.978, 'til': 0.978}} | patch gap til 0.000
+2026-11-29 09:07:47 INFO stage 2 (train task 2) epoch 1/20 loss 1.5381
+2026-11-29 09:07:55 INFO stage 2 (train task 2) epoch 2/20 loss 0.5607
+2026-11-29 09:08:02 INFO stage 2 (train task 2) epoch 3/20 loss 0.5199
+2026-11-29 09:08:10 INFO stage 2 (train task 2) epoch 4/20 loss 0.5162
+2026-11-29 09:08:19 INFO stage 2 (train task 2) epoch 5/20 loss 0.4998
+2026-11-29 09:08:27 INFO stage 2 (train task 2) epoch 6/20 loss 0.4753
+2026-11-29 09:08:34 INFO stage 2 (train task 2) epoch 7/20 loss 0.4614
+2026-11-29 09:08:41 INFO stage 2 (train task 2) epoch 8/20 loss 0.4385
+2026-11-29 09:08:48 INFO stage 2 (train task 2) epoch 9/20 loss 0.4202
+2026-11-29 09:08:56 INFO stage 2 (train task 2) epoch 10/20 loss 0.3949
+2026-11-29 09:09:03 INFO stage 2 (train task 2) epoch 11/20 loss 0.3896
+2026-11-29 09:09:10 INFO stage 2 (train task 2) epoch 12/20 loss 0.3711
+2026-11-29 09:09:17 INFO stage 2 (train task 2) epoch 13/20 loss 0.3639
+2026-11-29 09:09:23 INFO stage 2 (train task 2) epoch 14/20 loss 0.3445
+2026-11-29 09:09:29 INFO stage 2 (train task 2) epoch 15/20 loss 0.3518
+2026-11-29 09:09:35 INFO stage 2 (train task 2) epoch 16/20 loss 0.3367
+2026-11-29 09:09:41 INFO stage 2 (train task 2) epoch 17/20 loss 0.3144
+2026-11-29 09:09:46 INFO stage 2 (train task 2) epoch 18/20 loss 0.3157
+2026-11-29 09:09:53 INFO stage 2 (train task 2) epoch 19/20 loss 0.3092
+2026-11-29 09:10:00 INFO stage 2 (train task 2) epoch 20/20 loss 0.2959
+2026-11-29 09:10:00 INFO stage 2 trained in 141.2 s
+2026-11-29 09:10:43 INFO stage 2 analysed in 42.5 s | output {'task1': {'cil': 0.0, 'til': 0.3295}, 'task2': {'cil': 0.8085, 'til': 0.8085}} | patch gap til 0.648
+2026-11-29 09:10:51 INFO stage 3 (train task 3) epoch 1/20 loss 1.4189
+2026-11-29 09:11:00 INFO stage 3 (train task 3) epoch 2/20 loss 0.5920
+2026-11-29 09:11:08 INFO stage 3 (train task 3) epoch 3/20 loss 0.4653
+2026-11-29 09:11:16 INFO stage 3 (train task 3) epoch 4/20 loss 0.4140
+2026-11-29 09:11:24 INFO stage 3 (train task 3) epoch 5/20 loss 0.3698
+2026-11-29 09:11:32 INFO stage 3 (train task 3) epoch 6/20 loss 0.3546
+2026-11-29 09:11:41 INFO stage 3 (train task 3) epoch 7/20 loss 0.3245
+2026-11-29 09:11:49 INFO stage 3 (train task 3) epoch 8/20 loss 0.3083
+2026-11-29 09:11:57 INFO stage 3 (train task 3) epoch 9/20 loss 0.2983
+2026-11-29 09:12:05 INFO stage 3 (train task 3) epoch 10/20 loss 0.2845
+2026-11-29 09:12:14 INFO stage 3 (train task 3) epoch 11/20 loss 0.2604
+2026-11-29 09:12:22 INFO stage 3 (train task 3) epoch 12/20 loss 0.2492
+2026-11-29 09:12:30 INFO stage 3 (train task 3) epoch 13/20 loss 0.2344
+2026-11-29 09:12:38 INFO stage 3 (train task 3) epoch 14/20 loss 0.2409
+2026-11-29 09:12:47 INFO stage 3 (train task 3) epoch 15/20 loss 0.2096
+2026-11-29 09:12:55 INFO stage 3 (train task 3) epoch 16/20 loss 0.2053
+2026-11-29 09:13:03 INFO stage 3 (train task 3) epoch 17/20 loss 0.1930
+2026-11-29 09:13:11 INFO stage 3 (train task 3) epoch 18/20 loss 0.1926
+2026-11-29 09:13:20 INFO stage 3 (train task 3) epoch 19/20 loss 0.1790
+2026-11-29 09:13:28 INFO stage 3 (train task 3) epoch 20/20 loss 0.1790
+2026-11-29 09:13:28 INFO stage 3 trained in 164.8 s
+2026-11-29 09:14:00 INFO stage 3 analysed in 32.9 s | output {'task1': {'cil': 0.0, 'til': 0.4245}, 'task2': {'cil': 0.0, 'til': 0.574}, 'task3': {'cil': 0.916, 'til': 0.916}} | patch gap til 0.553
+2026-11-29 09:14:08 INFO stage 4 (train task 4) epoch 1/20 loss 1.5734
+2026-11-29 09:14:16 INFO stage 4 (train task 4) epoch 2/20 loss 0.4911
+2026-11-29 09:14:25 INFO stage 4 (train task 4) epoch 3/20 loss 0.2558
+2026-11-29 09:14:33 INFO stage 4 (train task 4) epoch 4/20 loss 0.1692
+2026-11-29 09:14:41 INFO stage 4 (train task 4) epoch 5/20 loss 0.1488
+2026-11-29 09:14:48 INFO stage 4 (train task 4) epoch 6/20 loss 0.1126
+2026-11-29 09:14:56 INFO stage 4 (train task 4) epoch 7/20 loss 0.1093
+2026-11-29 09:15:02 INFO stage 4 (train task 4) epoch 8/20 loss 0.0968
+2026-11-29 09:15:10 INFO stage 4 (train task 4) epoch 9/20 loss 0.0916
+2026-11-29 09:15:18 INFO stage 4 (train task 4) epoch 10/20 loss 0.0840
+2026-11-29 09:15:26 INFO stage 4 (train task 4) epoch 11/20 loss 0.0837
+2026-11-29 09:15:34 INFO stage 4 (train task 4) epoch 12/20 loss 0.0882
+2026-11-29 09:15:43 INFO stage 4 (train task 4) epoch 13/20 loss 0.0747
+2026-11-29 09:15:51 INFO stage 4 (train task 4) epoch 14/20 loss 0.0720
+2026-11-29 09:15:59 INFO stage 4 (train task 4) epoch 15/20 loss 0.0769
+2026-11-29 09:16:07 INFO stage 4 (train task 4) epoch 16/20 loss 0.0762
+2026-11-29 09:16:16 INFO stage 4 (train task 4) epoch 17/20 loss 0.0759
+2026-11-29 09:16:24 INFO stage 4 (train task 4) epoch 18/20 loss 0.0672
+2026-11-29 09:16:32 INFO stage 4 (train task 4) epoch 19/20 loss 0.0763
+2026-11-29 09:16:41 INFO stage 4 (train task 4) epoch 20/20 loss 0.0615
+2026-11-29 09:16:41 INFO stage 4 trained in 160.3 s
+2026-11-29 09:17:24 INFO stage 4 analysed in 43.1 s | output {'task1': {'cil': 0.0, 'til': 0.497}, 'task2': {'cil': 0.0, 'til': 0.4755}, 'task3': {'cil': 0.0, 'til': 0.5}, 'task4': {'cil': 0.925, 'til': 0.925}} | patch gap til 0.481
+2026-11-29 09:17:31 INFO stage 5 (train task 5) epoch 1/20 loss 1.2588
+2026-11-29 09:17:38 INFO stage 5 (train task 5) epoch 2/20 loss 0.2646
+2026-11-29 09:17:45 INFO stage 5 (train task 5) epoch 3/20 loss 0.1882
+2026-11-29 09:17:51 INFO stage 5 (train task 5) epoch 4/20 loss 0.1515
+2026-11-29 09:17:57 INFO stage 5 (train task 5) epoch 5/20 loss 0.1205
+2026-11-29 09:18:04 INFO stage 5 (train task 5) epoch 6/20 loss 0.1091
+2026-11-29 09:18:10 INFO stage 5 (train task 5) epoch 7/20 loss 0.0983
+2026-11-29 09:18:17 INFO stage 5 (train task 5) epoch 8/20 loss 0.0979
+2026-11-29 09:18:25 INFO stage 5 (train task 5) epoch 9/20 loss 0.0736
+2026-11-29 09:18:33 INFO stage 5 (train task 5) epoch 10/20 loss 0.0915
+2026-11-29 09:18:39 INFO stage 5 (train task 5) epoch 11/20 loss 0.0753
+2026-11-29 09:18:45 INFO stage 5 (train task 5) epoch 12/20 loss 0.0624
+2026-11-29 09:18:52 INFO stage 5 (train task 5) epoch 13/20 loss 0.0659
+2026-11-29 09:18:58 INFO stage 5 (train task 5) epoch 14/20 loss 0.0661
+2026-11-29 09:19:04 INFO stage 5 (train task 5) epoch 15/20 loss 0.0604
+2026-11-29 09:19:11 INFO stage 5 (train task 5) epoch 16/20 loss 0.0542
+2026-11-29 09:19:17 INFO stage 5 (train task 5) epoch 17/20 loss 0.0512
+2026-11-29 09:19:24 INFO stage 5 (train task 5) epoch 18/20 loss 0.0551
+2026-11-29 09:19:30 INFO stage 5 (train task 5) epoch 19/20 loss 0.0613
+2026-11-29 09:19:36 INFO stage 5 (train task 5) epoch 20/20 loss 0.0465
+2026-11-29 09:19:36 INFO stage 5 trained in 132.5 s
+2026-11-29 09:20:21 INFO stage 5 analysed in 44.6 s | output {'task1': {'cil': 0.0, 'til': 0.5715}, 'task2': {'cil': 0.0, 'til': 0.464}, 'task3': {'cil': 0.0, 'til': 0.5}, 'task4': {'cil': 0.0, 'til': 0.669}, 'task5': {'cil': 0.967, 'til': 0.967}} | patch gap til 0.406
+2026-11-29 09:20:21 INFO done: {'cil': {'ACC': 0.1934, 'BWT': -0.9068750000000001}, 'til': {'ACC': 0.6343000000000001, 'BWT': -0.35574999999999996}}
